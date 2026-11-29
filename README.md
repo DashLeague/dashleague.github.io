@@ -13,6 +13,9 @@ You can access the site via https://dashleague.github.io/
 You can get the sql file at [/extras/database.sql](./extras/database.sql)
 
 ## For programmers and those intrigued
+> [!warning]
+> Documenttation is not up to date currently
+
 All code in this repo is documented and structures can be found in [docs/dev/](docs/dev)
 
 Feel free to fork this repo and use/modify it under the [BSD-3-Clause licence](LICENSE)
