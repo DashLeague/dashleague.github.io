@@ -40,9 +40,44 @@
     <h1>Matches</h1>
     <template v-for="cycle in cycles">
         <h1>Cycle {{ cycle.cycle_id }} <span v-if="cycle.playoff">[Playoffs]</span></h1>
-        <MatchSimpleItem v-for="item in cycle.matches" :match_id="item.match_id"
-            :match="item"
-            />
+        <template
+        v-for="match in cycle.matches"
+        >
+        <MatchSimpleItem
+          :match="match"
+          />
+        <div>
+          <p v-if="match.played_for_home">Played For: {{ match.teams.home.team_name }}</p>
+          <p v-else>Played For: {{ match.teams.home.team_name }}</p>
+          <div
+          v-for="round in match.rounds"
+          style="margin: 1em;">
+            <p>Map                             : {{ round.map.name                               }}</p>
+            <p>Time                            : {{ SecondsToStamp(round.time)                   }}</p>
+            <p>Kills                           : {{ round.stats.kills                            }}</p>
+            <p>Kills Per Minute                : {{ round.stats.kills_per_minute                 }}</p>
+            <p>Deaths                          : {{ round.stats.deaths                           }}</p>
+            <p>Deaths Per Minute               : {{ round.stats.deaths_per_minute                }}</p>
+            <p>KD                              : {{ round.stats.kd                               }}</p>
+            <p>Time                            : {{ round.stats.playtime                         }}</p>
+            <p>Shots                           : {{ round.stats.shots                            }}</p>
+            <p>Shots Hit                       : {{ round.stats.shots_hit                        }}</p>
+            <p>Accuracy                        : {{ round.stats.accuracy                         }}</p>
+            <p>Headshots                       : {{ round.stats.headshots                        }}</p>
+            <p>Damage                          : {{ round.stats.damage                           }}</p>
+            <p>Score                           : {{ round.stats.score                            }}</p>
+            <p>Score Per Minute                : {{ round.stats.score_per_minute                 }}</p>
+            <p>Time On Cart                    : {{ round.stats.payload_push_time                }}</p>
+            <p>Captures                        : {{ round.stats.domination_captures              }}</p>
+            <p>Captures                        : {{ round.stats.control_point_captures           }}</p>
+            <p>Counters                        : {{ round.stats.domination_counters              }}</p>
+            <p>Terminal Interactions           : {{ round.stats.terminal_interactions            }}</p>
+            <p>Terminal Interactions Per Minute: {{ round.stats.terminal_interactions_per_minute }}</p>
+          </div>
+        </div>
+        </template>
+        
+
     </template>
   </div>
 </template>
@@ -62,11 +97,14 @@ const props = defineProps({
 
 import { ref, onMounted, watch, computed } from 'vue';
 import { useRouter } from 'vue-router';
-import type { Cycle, Season } from '@/obj/season.ts';
+import type { PlayerCycle, Season } from '@/obj/season.ts';
 import MatchSimpleItem from '@/components/MatchSimpleItem.vue';
 import type { PlayerPageData, PlayerSeason } from '@/obj/player.ts';
 import { get_player } from '@/api/players.ts';
 import TeamRank from '@/components/TeamRank.vue';
+import PlayerMatchStats from '@/components/PlayerMatchStats.vue';
+import PlayerMapStatBlock from '@/components/PlayerMapStatBlock.vue';
+import { SecondsToStamp } from '@/obj/common';
 
 const condensed_data = ref(false);
 
@@ -77,7 +115,7 @@ const current_season_data = computed(() =>
     season => season.season_id === current_season.value
   )
 )
-const cycles = ref<Cycle[]>([])
+const cycles = ref<PlayerCycle[]>([])
 const router = useRouter()
 const seasons = ref<Season[]>([])
 const playerData = ref<PlayerPageData | null>()
@@ -124,12 +162,12 @@ const update_season = async () => {
               cycle_id: match.cycle,
               playoff: match.playoff,
               matches: [match]
-          } as Cycle)
+          } as PlayerCycle)
       }
   });
 
   // Sorting cycle so the latest is at the top
-  cycles.value.sort((a:Cycle,b:Cycle) => b.cycle_id - a.cycle_id);
+  cycles.value.sort((a:PlayerCycle,b:PlayerCycle) => b.cycle_id - a.cycle_id);
 }
 
 watch(

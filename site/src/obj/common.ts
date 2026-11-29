@@ -1,9 +1,10 @@
 export enum Gamemode{
     None,
-    Unknown, // 0
-    Payload, // 1
-    Domination, // 2
-    ControlPoint, // 3
+    Unknown, // 1
+    Payload, // 2
+    Domination, // 3
+    ControlPoint, // 4
+    DoubleControlPoint // 5
 }
 
 export function SecondsToStamp(totalSeconds:number): string {

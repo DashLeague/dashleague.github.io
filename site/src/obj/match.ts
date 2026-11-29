@@ -33,6 +33,7 @@ export type PlayerMatch = {
     playoff: boolean
     rounds: PlayerRound[]
     teams: MatchTeams
+    played_for_home: boolean
     metadata: MatchMetadata
 }
 

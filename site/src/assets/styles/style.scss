@@ -139,7 +139,7 @@ section {
     --theme-category:"dark";
 
     --background: #000105;
-    --card: #353535;
+    --card: #272e49;
     --card-dark: #171b29;
     --text-color: #ffffff;
 }
@@ -519,7 +519,7 @@ section {
     justify-content: center;
     position: sticky;
     top: 0;
-    z-index: 2;
+    z-index: 3;
     background: var(--background);
 
     a{
@@ -623,6 +623,7 @@ section {
     padding: 3em;
     grid-template-columns: repeat(7, 1fr);
     text-align: center;
+    z-index: 2;
 
     &.match-condensed{
         grid-template-columns: repeat(4, 1fr);
@@ -862,6 +863,11 @@ section {
     td:nth-child(1) {
         width: -webkit-fill-available;
     }
+
+    .table-button{
+        color: var(--text-color);
+        text-decoration: none;
+    }
 }
 
 .player-rank{
@@ -937,6 +943,22 @@ section {
             width: 100%;
             text-align: center;
             border-bottom: 2px solid var(--card);
+        }
+    }
+
+    &.match{
+        background-color: var(--card);
+        padding: 2em;
+        margin-top: -2em;
+        width: 100%;
+        border-radius: 0 0 15px 15px;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1em;
+        .stat-card{
+            width: 100%;
+            max-width: 100%;
         }
     }
 }
