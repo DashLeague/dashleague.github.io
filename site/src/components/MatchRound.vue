@@ -20,10 +20,10 @@
                 <div class="match-map-stats-head" style="background-color: var(--HD-red);">
                     <p>{{teams.home.team_name}}</p>
                     <p
-                    v-if="round.map.mode == Gamemode.Payload"
+                    v-if="[Gamemode.Payload].includes(round.map.mode)"
                     >{{SecondsToStamp(round.results.home.time)}}</p>
                     <p
-                    v-if="round.map.mode == Gamemode.Payload"
+                    v-if="[Gamemode.Payload].includes(round.map.mode)"
                     >{{round.results.home.score / 100.0}}%</p>
                     <p
                     v-else
@@ -41,11 +41,11 @@
                             <th>Shots</th>
                             <th>Headshots</th>
                             <th>Score</th>
-                            <th v-if="round.map.mode == Gamemode.Payload"
+                            <th v-if="[Gamemode.Payload].includes(round.map.mode)"
                             >Time On Cart</th>
-                            <th v-if="round.map.mode == Gamemode.Domination || round.map.mode == Gamemode.ControlPoint"
+                            <th v-if="[Gamemode.Domination].includes(round.map.mode) || round.map.mode == Gamemode.ControlPoint"
                             >Captures</th>
-                            <th v-if="round.map.mode == Gamemode.Domination"
+                            <th v-if="[Gamemode.Domination].includes(round.map.mode)"
                             >Counters</th>
                         </tr>
                     </thead>
@@ -62,10 +62,10 @@
                 <div class="match-map-stats-head" style="background-color: var(--HD-blue);">
                     <p>{{teams.away.team_name}}</p>
                     <p
-                    v-if="round.map.mode == Gamemode.Payload"
+                    v-if="[Gamemode.Payload].includes(round.map.mode)"
                     >{{SecondsToStamp(round.results.away.time)}}</p>
                     <p
-                    v-if="round.map.mode == Gamemode.Payload"
+                    v-if="[Gamemode.Payload].includes(round.map.mode)"
                     >{{round.results.away.score / 100.0}}%</p>
                     <p
                     v-else
@@ -83,11 +83,11 @@
                             <th>Shots</th>
                             <th>Headshots</th>
                             <th>Score</th>
-                            <th v-if="round.map.mode == Gamemode.Payload"
+                            <th v-if="[Gamemode.Payload].includes(round.map.mode)"
                             >Time On Cart</th>
-                            <th v-if="round.map.mode == Gamemode.Domination || round.map.mode == Gamemode.ControlPoint"
+                            <th v-if="[Gamemode.Domination].includes(round.map.mode) || round.map.mode == Gamemode.ControlPoint"
                             >Captures</th>
-                            <th v-if="round.map.mode == Gamemode.Domination"
+                            <th v-if="[Gamemode.Domination].includes(round.map.mode)"
                             >Counters</th>
                         </tr>
                     </thead>

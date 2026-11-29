@@ -758,6 +758,20 @@ section {
     }
 }
 
+.player-round-stats{
+    background-color: var(--card);
+    padding: 2em;
+    margin-top: -2em;
+    width: 100%;
+    border-radius: 0 0 15px 15px;
+    z-index: 1;
+    gap: 1em;
+
+    @media (max-width: 1270px) {
+        padding: 1em;
+        font-size: 2.5vmin;
+    }
+}
 
 .match-map{
     .match-map-head {
@@ -804,7 +818,6 @@ section {
             row-gap: 1em;
             padding-left: 1em;
             padding-right: 1em;
-            font-size: 2.5vmin;
             padding: 0.5em;
 
             .short{
@@ -832,7 +845,9 @@ section {
     padding: 0.2em;
     font-size: 15px;
 }
-
+.center-title{
+    text-align: center;
+}
 .match-map-stats-table{
     width: 100%;
     background-color: var(--table_primary);
@@ -867,6 +882,14 @@ section {
     .table-button{
         color: var(--text-color);
         text-decoration: none;
+    }
+
+    &.player{
+        background-color: var(--card-dark);
+    }
+
+    @media (max-width: 1270px) {
+    font-size: 2.5vmin;
     }
 }
 
@@ -943,22 +966,6 @@ section {
             width: 100%;
             text-align: center;
             border-bottom: 2px solid var(--card);
-        }
-    }
-
-    &.match{
-        background-color: var(--card);
-        padding: 2em;
-        margin-top: -2em;
-        width: 100%;
-        border-radius: 0 0 15px 15px;
-        z-index: 1;
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 1em;
-        .stat-card{
-            width: 100%;
-            max-width: 100%;
         }
     }
 }

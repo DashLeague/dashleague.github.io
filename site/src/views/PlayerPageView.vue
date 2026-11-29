@@ -46,33 +46,60 @@
         <MatchSimpleItem
           :match="match"
           />
-        <div>
-          <p v-if="match.played_for_home">Played For: {{ match.teams.home.team_name }}</p>
-          <p v-else>Played For: {{ match.teams.home.team_name }}</p>
+        <div
+        class="player-round-stats">
           <div
           v-for="round in match.rounds"
-          style="margin: 1em;">
-            <p>Map                             : {{ round.map.name                               }}</p>
-            <p>Time                            : {{ SecondsToStamp(round.time)                   }}</p>
-            <p>Kills                           : {{ round.stats.kills                            }}</p>
-            <p>Kills Per Minute                : {{ round.stats.kills_per_minute                 }}</p>
-            <p>Deaths                          : {{ round.stats.deaths                           }}</p>
-            <p>Deaths Per Minute               : {{ round.stats.deaths_per_minute                }}</p>
-            <p>KD                              : {{ round.stats.kd                               }}</p>
-            <p>Time                            : {{ round.stats.playtime                         }}</p>
-            <p>Shots                           : {{ round.stats.shots                            }}</p>
-            <p>Shots Hit                       : {{ round.stats.shots_hit                        }}</p>
-            <p>Accuracy                        : {{ round.stats.accuracy                         }}</p>
-            <p>Headshots                       : {{ round.stats.headshots                        }}</p>
-            <p>Damage                          : {{ round.stats.damage                           }}</p>
-            <p>Score                           : {{ round.stats.score                            }}</p>
-            <p>Score Per Minute                : {{ round.stats.score_per_minute                 }}</p>
-            <p>Time On Cart                    : {{ round.stats.payload_push_time                }}</p>
-            <p>Captures                        : {{ round.stats.domination_captures              }}</p>
-            <p>Captures                        : {{ round.stats.control_point_captures           }}</p>
-            <p>Counters                        : {{ round.stats.domination_counters              }}</p>
-            <p>Terminal Interactions           : {{ round.stats.terminal_interactions            }}</p>
-            <p>Terminal Interactions Per Minute: {{ round.stats.terminal_interactions_per_minute }}</p>
+          class="match-map player">
+          <div class="match-map-head">
+              <span>
+                  <h1>Map: </h1>
+                  <h1>{{ MapNames[round.map.name] }}</h1>
+              </span>
+              <span>
+                  <h1>Winner:</h1>
+                  <h1 v-if="round.results.home.winner">{{ match.teams.home.team_name }}</h1>
+                  <h1 v-if="round.results.away.winner">{{ match.teams.away.team_name }}</h1>
+              </span>
+              <span>
+                  <h1>Played For:</h1>
+                  <h1 v-if="match.played_for_home">{{ match.teams.home.team_name }}</h1>
+                  <h1 v-else>{{ match.teams.home.team_name }}</h1>
+              </span>
+              <span>
+                  <h1>Time: </h1>
+                  <h1>{{ SecondsToStamp(round.time) }}</h1>
+              </span>
+          </div>
+          <h2 class="center-title">Classic Stats</h2>
+          <table class="match-map-stats-table player">
+            <thead>
+              <tr>
+                <th>Kills</th>
+                <th>Deaths</th>
+                <th>KD</th>
+                <th>Shots</th>
+                <th>Headshots</th>
+                <th>Score</th>
+                <th v-if="[Gamemode.Payload].includes(round.map.mode)">Time On Cart</th>
+                <th v-if="[Gamemode.Domination, Gamemode.ControlPoint, Gamemode.DoubleControlPoint].includes(round.map.mode)">Captures</th>
+                <th v-if="[Gamemode.Domination].includes(round.map.mode)">Counters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{{ round.stats.kills ?? '?'}}</td>
+                <td>{{ round.stats.deaths ?? '?'}}</td>
+                <td>{{ round.stats.kd ?? '?'}}</td>
+                <td>{{ round.stats.shots ?? '?'}}</td>
+                <td>{{ round.stats.headshots ?? '?'}}</td>
+                <td>{{ round.stats.score ?? '?'}}</td>
+                <td v-if="[Gamemode.Payload].includes(round.map.mode)">{{ round.stats.payload_push_time ?? '?'}}</td>
+                <td v-if="[Gamemode.Domination, Gamemode.ControlPoint, Gamemode.DoubleControlPoint].includes(round.map.mode)">{{ round.stats.domination_captures ?? round.stats.domination_captures ?? 0 }}</td>
+                <td v-if="[Gamemode.Domination].includes(round.map.mode)">{{ round.stats.domination_counters ?? '?'}}</td>
+              </tr>
+            </tbody>
+          </table>
           </div>
         </div>
         </template>
@@ -104,7 +131,7 @@ import { get_player } from '@/api/players.ts';
 import TeamRank from '@/components/TeamRank.vue';
 import PlayerMatchStats from '@/components/PlayerMatchStats.vue';
 import PlayerMapStatBlock from '@/components/PlayerMapStatBlock.vue';
-import { SecondsToStamp } from '@/obj/common';
+import { Gamemode, MapNames, SecondsToStamp } from '@/obj/common';
 
 const condensed_data = ref(false);
 
