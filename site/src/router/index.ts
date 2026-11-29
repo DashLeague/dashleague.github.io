@@ -8,6 +8,7 @@ import ChampView from "../views/HallOfChampions.vue"
 import Error404View from "../views/Error404View.vue"
 import PlayersView from '@/views/PlayersView.vue'
 import TeamsView from '@/views/TeamsView.vue'
+import DataViewer from '@/views/DataViewer.vue'
 
 const routes = [
   {
@@ -84,6 +85,11 @@ const routes = [
     path: "/hall-of-champions",
     name: "hall of champions",
     component: ChampView
+  },
+  {
+    path: "/data-viewer",
+    name: "data viewer",
+    component: DataViewer
   },
   {
     path: '/:pathMatch(.*)*',
