@@ -1,4 +1,4 @@
-import { createRouter, createWebHashHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 import HomeView from "../views/HomeView.vue"
 import MatchView from "../views/MatchesView.vue"
 import MatchPageView from "../views/MatchPageView.vue"
@@ -9,7 +9,7 @@ import Error404View from "../views/Error404View.vue"
 import PlayersView from '@/views/PlayersView.vue'
 import TeamsView from '@/views/TeamsView.vue'
 
-const routes = [
+export const routes = [
   {
     path: "/",
     name: "home",
@@ -93,7 +93,8 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHashHistory(import.meta.env.BASE_URL),
+  // history: createWebHashHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: routes,
 })
 
