@@ -34,14 +34,6 @@
         {{ round.stats.control_point_captures }}
       </td>
       <td v-else> N/A </td>
-      <td v-if="round.map.mode === Gamemode.Domination || round.map.mode === Gamemode.ControlPoint">
-        {{ round.stats.terminal_interactions}}
-      </td>
-      <td v-else> N/A </td>
-      <td v-if="round.map.mode === Gamemode.Domination || round.map.mode === Gamemode.ControlPoint">
-        {{ round.stats.terminal_interactions_per_minute}}
-      </td>
-      <td v-else> N/A </td>
   </tr>
 </template>
 

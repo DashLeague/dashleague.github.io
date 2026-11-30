@@ -773,6 +773,38 @@ section {
     }
 }
 
+.player-head{
+    padding: 1em;
+    display: flex;
+    align-items: center;
+
+    .player-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex-basis: 30%;
+        max-width: 20em;
+        width: 100%;
+        box-sizing: border-box;
+        
+        .player-name {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 18px;
+            border-radius: 0px;
+            width: 200px;
+            height: 40px;
+            font-weight: bold;
+            transform: skew(-20deg);
+            background-color: #000000;
+        }
+    }
+}
+
 .match-map{
     .match-map-head {
         display: flex;
@@ -950,6 +982,7 @@ section {
     flex-wrap: wrap;
     width: 100%;
     justify-content: space-around;
+    gap: 1em;
 
     .stat-card{
         display: flex;
@@ -959,7 +992,6 @@ section {
         padding: 1em;
         border-radius: 10px;
         min-width: fit-content;
-        max-width: 10%;
         flex: auto;
 
         h2{

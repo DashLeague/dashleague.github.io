@@ -1,14 +1,18 @@
 <template>
   <div
+  class="player-head"
   v-if="playerData">
-    <h1>{{ playerData.player.player_name }}</h1>
+    <div class="player-card">
+      <img :src='`/assets/robots/${playerData.player.player_robot}`' alt="" height="275px">
+      <h3 class="player-name">(ded)Dave </h3>
+    </div>
     <div class="stat-rank">
       <div class="stat-card">
         <h2>Seasons</h2>
-        <h3>3</h3>
+        <h3>{{ playerData.seasons.length }}</h3>
       </div>
       <div class="stat-card">
-        <h2>Players</h2>
+        <h2>Teams</h2>
         <h3>3</h3>
       </div>
       <div class="stat-card">
@@ -31,7 +35,7 @@
   <div
   class="flex-list"
   v-if="current_season_data && playerData">
-    <h1>Players this season</h1>
+    <h1>Teams this season</h1>
     <div class="team-ranks">
       <TeamRank
         :teams="current_season_data.teams"
