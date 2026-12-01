@@ -8,10 +8,6 @@
         </div>
         <br>
         <br>
-        <!-- TODO: add condensed data toggle -->
-        <!-- <div class="toolbar">
-      <ViewToggle v-model:condensed="condensed_data" />
-    </div> -->
     <div
     class="team-ranks"
     v-if="teamsData">
@@ -57,7 +53,6 @@ const props = defineProps({
     }
 })
 
-import ViewToggle from '../components/DataViewToggle.vue'
 import { ref, onMounted, watch } from 'vue';
 import { get_teams } from "../api/teams.ts";
 import { useRouter } from 'vue-router';
@@ -65,8 +60,6 @@ import type { Cycle, Season } from '@/obj/season.ts';
 import { get_seasons } from '@/api/misc.ts';
 import type { SeasonTeamList } from '@/obj/team.ts';
 import TeamRank from '@/components/TeamRank.vue';
-
-const condensed_data = ref(false);
 
 const router = useRouter()
 const seasons = ref<Season[] | null>([])

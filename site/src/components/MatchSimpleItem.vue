@@ -1,5 +1,3 @@
-<!-- This component is the same as MatchSimpleItemSmall but has images -->
-
 <template>
   <div class="match-simple-item"
   :style="{

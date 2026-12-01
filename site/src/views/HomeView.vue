@@ -80,14 +80,9 @@
 
 import { ref, onMounted } from 'vue'
 import { get_volunteers } from "../api/misc.ts";
-import { useRouter } from 'vue-router'
 import type { Volunteer } from '@/obj/misc.ts';
 import ThankYouCard from '@/components/ThankYouCard.vue';
 
-
-
-const router = useRouter()
-const condensed_data = ref(false);
 const volunteers = ref<Volunteer[] | null>(null);
 
 onMounted(async () => {

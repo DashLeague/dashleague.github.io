@@ -58,11 +58,6 @@ const props = defineProps({
 import { ref, onMounted } from 'vue'
 import { get_match } from "../api/matches.ts";
 import { useRouter } from 'vue-router'
-import { Gamemode } from '@/obj/common.ts';
-
-import MapStatBlock from '../components/MapStatBlock.vue';
-import ViewToggle from '../components/DataViewToggle.vue'
-import MapStatBlockCondensed from '@/components/MapStatBlockCondensed.vue';
 import type { Match } from '@/obj/match.ts';
 import MatchRound from '@/components/MatchRound.vue';
 

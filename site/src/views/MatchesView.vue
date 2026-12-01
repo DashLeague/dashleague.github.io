@@ -8,17 +8,10 @@
         </div>
         <br>
         <br>
-        <!-- TODO: add condensed data toggle -->
-        <!-- <div class="toolbar">
-      <ViewToggle v-model:condensed="condensed_data" />
-    </div> -->
         <div class="flex-list">
             <template v-for="cycle in cycles">
                 <h1>Cycle {{ cycle.cycle_id }} <span v-if="cycle.playoff">[Playoffs]</span></h1>
-                <MatchOverviewCondensed v-if="condensed_data" v-for="item in cycle.matches" :match_id="item.match_id"
-                    :match="item"
-                    />
-                <MatchOverviewFull v-else v-for="item in cycle.matches" :match_id="item.match_id"
+                <MatchOverviewFull v-for="item in cycle.matches" :match_id="item.match_id"
                     :match="item"
                     />
             </template>
@@ -39,8 +32,6 @@ const props = defineProps({
 })
 
 import MatchOverviewFull from '../components/MatchSimpleItem.vue';
-import MatchOverviewCondensed from '../components/MatchSimpleItemCondensed.vue';
-import ViewToggle from '../components/DataViewToggle.vue'
 import { ref, onMounted, watch } from 'vue';
 import { get_matches } from "../api/matches.ts";
 import { useRouter } from 'vue-router';
@@ -48,8 +39,6 @@ import type { Cycle, Season } from '@/obj/season.ts';
 import { get_seasons } from '@/api/misc.ts';
 import type { MatchOverview } from '@/obj/match.ts';
 
-
-const condensed_data = ref(false);
 
 const router = useRouter()
 const seasons = ref<Season[] | null>([])

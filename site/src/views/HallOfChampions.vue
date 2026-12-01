@@ -30,9 +30,6 @@ import { useRouter } from 'vue-router';
 import type { SeasonChampions } from '@/obj/misc.ts';
 import ChampionTeam from '@/components/ChampionTeam.vue';
 
-
-const condensed_data = ref(false);
-
 const router = useRouter()
 const champions = ref<SeasonChampions[] | null>([])
 

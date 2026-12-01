@@ -8,10 +8,6 @@
         </div>
         <br>
         <br>
-        <!-- TODO: add condensed data toggle -->
-        <!-- <div class="toolbar">
-      <ViewToggle v-model:condensed="condensed_data" />
-    </div> -->
     <div
     class="flex-list left-stagger">
         <template
@@ -45,15 +41,12 @@ const props = defineProps({
     }
 })
 
-import ViewToggle from '../components/DataViewToggle.vue'
 import { ref, onMounted, watch } from 'vue';
 import { get_players } from "../api/players.ts";
 import { useRouter } from 'vue-router';
 import type { Cycle, Season } from '@/obj/season.ts';
 import { get_seasons } from '@/api/misc.ts';
 import type { PlayerBasic } from '@/obj/player.ts';
-
-const condensed_data = ref(false);
 
 const router = useRouter()
 const seasons = ref<Season[] | null>([])

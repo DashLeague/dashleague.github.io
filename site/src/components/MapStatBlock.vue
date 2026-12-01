@@ -21,27 +21,15 @@
       <td v-if="gamemode === Gamemode.Payload">
         {{ stats.payload_push_time }}
       </td>
-      <td v-else-if=show_null_values> NA </td>
       <td v-if="gamemode === Gamemode.Domination">
         {{ stats.domination_captures }}
       </td>
-      <td v-else-if=show_null_values> NA </td>
       <td v-if="gamemode === Gamemode.Domination">
         {{ stats.domination_counters }}
       </td>
-      <td v-else-if=show_null_values> NA </td>
       <td v-if="gamemode === Gamemode.ControlPoint">
         {{ stats.control_point_captures }}
       </td>
-      <!-- <td v-else-if=show_null_values> NA </td>
-      <td v-if="gamemode === Gamemode.Domination || gamemode === Gamemode.ControlPoint">
-        {{ stats.terminal_interactions}}
-      </td>
-      <td v-else-if=show_null_values> NA </td>
-      <td v-if="gamemode === Gamemode.Domination || gamemode === Gamemode.ControlPoint">
-        {{ stats.terminal_interactions_per_minute}}
-      </td>
-      <td v-else-if=show_null_values> NA </td> -->
   </tr>
 </template>
 
@@ -51,7 +39,6 @@ import { Gamemode } from '@/obj/common.ts';
 const props = defineProps<{
   stats: RoundStats,
   gamemode: Gamemode,
-  show_null_values?: Boolean
 }>();
 
 </script>

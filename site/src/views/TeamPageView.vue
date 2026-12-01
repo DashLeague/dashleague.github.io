@@ -75,8 +75,6 @@ import type { Cycle, Season } from '@/obj/season.ts';
 import type { TeamPageData, TeamSeason } from '@/obj/team.ts';
 import MatchSimpleItem from '@/components/MatchSimpleItem.vue';
 
-const condensed_data = ref(false);
-
 let current_season = ref(-1)
 
 const current_season_data = computed(() =>

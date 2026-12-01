@@ -133,11 +133,7 @@ import MatchSimpleItem from '@/components/MatchSimpleItem.vue';
 import type { PlayerPageData, PlayerSeason } from '@/obj/player.ts';
 import { get_player } from '@/api/players.ts';
 import TeamRank from '@/components/TeamRank.vue';
-import PlayerMatchStats from '@/components/PlayerMatchStats.vue';
-import PlayerMapStatBlock from '@/components/PlayerMapStatBlock.vue';
 import { Gamemode, MapNames, SecondsToStamp } from '@/obj/common';
-
-const condensed_data = ref(false);
 
 let current_season = ref(-1)
 
