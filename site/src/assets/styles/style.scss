@@ -1,112 +1,6 @@
 // Oswald is the font used by the league for many years its licenced under the SIL OPEN FONT LICENSE Version 1.1
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    position: relative;
-}
-
-
-body {
-    margin: 0;
-    font-family: "Oswald", sans-serif;
-    font-weight: 500;
-    font-style: normal;
-    font-optical-sizing: auto;
-    background: var(--background);
-    color: var(--text-color);
-}
-
-nav{
-    font-size: 15px;
-    background-color: var(--card-dark);
-    height: 40px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 4rem;
-    a{
-        display: block;
-        height: 100%;
-        padding: 10px 15px;
-        color: var(--text-color);
-        text-decoration: none;
-        text-align: center;
-    }
-    a:hover{
-        background-color: var(--card);
-    }
-}
-
-@media (max-width: 840px){
-    nav{
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        flex-direction: column;
-        height: fit-content;
-        gap: 0;
-    }
-}
-
-footer{
-    font-size: 15px;
-    background-color: var(--card-dark);
-    height: 40px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 4rem;
-    color: var(--text-color);
-}
-
-#app {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  margin: 0;
-}
-.content{
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    background-color: var(--background);
-    color: var(--text-color);
-    margin-bottom: 5em;
-}
-
-.center{
-    margin: auto;
-    justify-content: center
-}
-.text-center{
-    text-align: center;
-}
-.error-404-card{
-    padding: 4em;
-    background-color: gray;
-    border-radius: 15px;
-}
-
-section {
-  width: min(100% - 48px, 1050px);
-  margin: auto;
-  padding: 4em 0;
-}
-
-.text-center{
-    text-align: center;
-}
-// 888888888888  88        88  88888888888  88b           d88  88888888888  ad88888ba   
-//      88       88        88  88           888b         d888  88          d8"     "8b  
-//      88       88        88  88           88`8b       d8'88  88          Y8,          
-//      88       88aaaaaaaa88  88aaaaa      88 `8b     d8' 88  88aaaaa     `Y8aaaaa,    
-//      88       88""""""""88  88"""""      88  `8b   d8'  88  88"""""       `"""""8b,  
-//      88       88        88  88           88   `8b d8'   88  88                  `8b  
-//      88       88        88  88           88    `888'    88  88          Y8a     a8P  
-//      88       88        88  88888888888  88     `8'     88  88888888888  "Y88888P"   
-
 // This lays out the defults for the themes
 // This is Light mode also
 :root{
@@ -122,8 +16,6 @@ section {
     --HD-pink: #F396BB;
     --HD-grey: #737373;
 
-    --theme-catagory:"light";
-
     --background: #ffffff;
     --card: #e7e7e7;
     --card-dark: #d5d5d5;
@@ -135,16 +27,241 @@ section {
 
 // This is how a theme is defined
 [data-theme="dark"]{
-    // theme-category is used for picking the right images for icons
-    --theme-category:"dark";
-
     --background: #000105;
     --card: #272e49;
     --card-dark: #171b29;
     --text-color: #ffffff;
 }
 
+// Animations
 
+@keyframes fade-in {
+    0%{
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes attentionBounce {
+    0%, 1.33%, 3.53%, 5.33%, 6.67% {
+        transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+        transform: translate3d(0, 0, 0);
+    }
+
+    2.67%, 2.87% {
+        transition-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+        transform: translate3d(0, -30px, 0);
+    }
+
+    4.67% {
+        transition-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+        transform: translate3d(0, -15px, 0);
+    }
+
+    6% {
+        transform: translate3d(0, -4px, 0);
+    }
+}
+
+
+/* Fade animation using Vue's <Transition> */
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+}
+
+
+// Basic CSS reset for all elements
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    position: relative;
+}
+
+body {
+    margin: 0;
+    font-family: "Oswald", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    background: var(--background);
+    color: var(--text-color);
+}
+
+nav{
+    font-size: 15px;
+    background-color: var(--card-dark);
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+
+    a{
+        display: block;
+        height: 100%;
+        padding: 10px 15px;
+        color: var(--text-color);
+        text-decoration: none;
+        text-align: center;
+        
+        &:hover{
+            background-color: var(--card);
+        }
+    }
+
+    @media (max-width: 840px){
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        flex-direction: column;
+        height: fit-content;
+        gap: 0;
+    }
+}
+
+// This is the element on some pages that allows the user to pick the specific season to view
+.season-buttons{
+    width: 100%;
+    padding: 0 10%;
+    display: flex;
+    flex-wrap: wrap-reverse;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--background);
+
+    a{
+        width: 1fr;
+        padding: 1em 3em;
+        border-width: 0 0 3px 0;
+        background-color: transparent;
+        color: white;
+        transition: border-color 0.2s ease-in-out;
+        border-color: gray; 
+        border-style: solid;
+
+        &.selected{
+            border-color: red; 
+        }
+    }
+
+    a:hover{
+        background-color: rgba(255, 255, 255, 0.137);
+    }
+
+    @media (max-width: 840px){
+        position: relative;
+    }
+}
+
+footer{
+    font-size: 15px;
+    background-color: var(--card-dark);
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+    color: var(--text-color);
+}
+
+// This is the element that lets people scroll up quickly
+.scroll-to-top{
+    position: fixed;
+    bottom: 3em;
+    right: 1em;
+    width: 32px;
+    height: 32px;
+    border-radius: 15px;
+    border: none;
+    background-color: var(--HD-blue);
+    color: white;
+    background-image: url(/assets/up.svg);
+    background-position: center;
+
+    &:hover{
+        background-color: #2b92f1;
+    }
+
+    @media (max-width: 840px){
+        width: 75px;
+    }
+}
+
+// This is the container for the Vue App
+#app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+// This contains the page vue data
+.content{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+    color: var(--text-color);
+    margin-bottom: 5em;
+}
+
+.text-center{
+    text-align: center;
+}
+
+.center-title{
+    text-align: center;
+}
+
+.flex-list{
+    margin: auto auto;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1em;
+}
+
+.flex-row{
+    width: 90%;
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 1em;
+}
+
+.flex-list.left-stagger{
+    align-items: flex-start
+}
+
+.error-404-card{
+    margin: auto;
+    justify-content: center;
+    padding: 4em;
+    background-color: gray;
+    border-radius: 15px;
+}
+
+section {
+    width: min(100% - 48px, 1050px);
+    margin: auto;
+    padding: 4em 0;
+}
+
+// This is for the hero on the main page
 .hero {
     color: white;
     min-height: calc(min(900px, 100svh) - 20px );
@@ -241,40 +358,6 @@ section {
     }
 }
 
-@keyframes fade-in {
-    0%{
-        opacity: 0;
-        transform: translateY(-18px);
-    }
-
-    100%{
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes attentionBounce {
-  0%, 1.33%, 3.53%, 5.33%, 6.67% {
-    transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
-    transform: translate3d(0, 0, 0);
-  }
-
-  2.67%, 2.87% {
-    transition-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
-    transform: translate3d(0, -30px, 0);
-  }
-
-  4.67% {
-    transition-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
-    transform: translate3d(0, -15px, 0);
-  }
-
-  6% {
-    transform: translate3d(0, -4px, 0);
-  }
-}
-
-
 .thank-you-wall{
     display: grid;
     gap: 12px;
@@ -289,14 +372,10 @@ section {
     .thank-you-card:hover{
         border-color: var(--HD-green);
     }
-}
-
-@media (max-width: 840px){
-        .thank-you-wall{
-            grid-template-columns: repeat(2, 1fr);
-        }
+    @media (max-width: 840px){
+        grid-template-columns: repeat(2, 1fr);
     }
-
+}
 
 .open-source-row{
     display: flex;
@@ -313,6 +392,7 @@ section {
         text-decoration: none;
         border-radius: 10px;
         text-align: center;
+
         img{
             aspect-ratio: 1/1;
             background-color: white;
@@ -370,7 +450,6 @@ section {
         width: 100%;
         aspect-ratio: 1/1;
         object-fit: contain;
-        // border-radius: 50%;
     }
     &.crown::after{
         content: "";
@@ -401,88 +480,6 @@ section {
     }
 }
 
-.toolbar{
-    display: flex;
-}
-
-@media (max-width: 840px){
-    .wide-only{
-        display: none !important;
-    }
-}
-
-.scroll-to-top{
-    position: fixed;
-    bottom: 3em;
-    right: 1em;
-    width: 32px;
-    height: 32px;
-    border-radius: 15px;
-    border: none;
-    background-color: var(--HD-blue);
-    color: white;
-    background-image: url(/assets/up.svg);
-    background-position: center;
-
-    &:hover{
-        background-color: #2b92f1;
-    }
-
-    @media (max-width: 840px){
-        width: 75px;
-    }
-}
-
-/* Fade animation using Vue's <Transition> */
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.3s ease;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-
-
-.search-bar{
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    margin-bottom: 1em;
-
-    input{
-        width: 90%;
-        height: 3em;
-        border-radius: 10px;
-        background-color: var(--card-dark);
-        color: var(--text-color);
-        padding: 1em;
-        font-size: 12pt;
-        border: none;
-    }
-}
-
-//   ,ad8888ba,    ,ad8888ba,    88b           d88  88888888ba   
-//  d8"'    `"8b  d8"'    `"8b   888b         d888  88      "8b  
-// d8'           d8'        `8b  88`8b       d8'88  88      ,8P  
-// 88            88          88  88 `8b     d8' 88  88aaaaaa8P'  
-// 88            88          88  88  `8b   d8'  88  88""""""'    
-// Y8,           Y8,        ,8P  88   `8b d8'   88  88           
-//  Y8a.    .a8P  Y8a.    .a8P   88    `888'    88  88           
-//   `"Y8888Y"'    `"Y8888Y"'    88     `8'     88  88           
-
-.team-card{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    text-align: center;
-    gap: 1.5em;
-    padding: 1em 1em;
-    border-radius: 15px;
-    background: linear-gradient(0deg, var(--team-color) 0%, var(--background) 100%);
-    font-size: 13pt;
-}
 
 .team-ranks{
     display: flex;
@@ -503,46 +500,256 @@ section {
             display: grid;
             grid-template-columns: 1fr 1fr;
         }
-
+        //<router-link> turns into an <a> element
         a{
             color: var(--text-color);
             text-decoration: none;
         }
+        .team-card{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            text-align: center;
+            gap: 1.5em;
+            padding: 1em 1em;
+            border-radius: 15px;
+            background: linear-gradient(0deg, var(--team-color) 0%, var(--background) 100%);
+            font-size: 13pt;
+        }
     }
 }
 
-.season-buttons{
-    width: 100%;
-    padding: 0 10%;
+.player-rank{
     display: flex;
-    flex-wrap: wrap-reverse;
+    flex-wrap: wrap;
+    gap: 1em;
     justify-content: center;
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    background: var(--background);
 
-    a{
-        width: 1fr;
-        padding: 1em 3em;
-        border-width: 0 0 3px 0;
-        background-color: transparent;
+    &.left{
+        justify-content: left;
+    }
+
+    .player-card{
+        padding: 1em 2em;
+        border-radius: 10px;
         color: white;
-        transition: border-color 0.2s ease-in-out;
-        border-color: gray; 
-        border-style: solid;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(315deg, var(--team-color) 0%, var(--background) 100%);
 
-        &.selected{
-            border-color: red; 
+        &.league{
+            background: linear-gradient(315deg, #053a6b 0%, #3b000a 100%);
         }
     }
 
-    a:hover{
-        background-color: rgba(255, 255, 255, 0.137);
+    @media (max-width: 840px){
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+
+        &.left{
+            grid-template-columns: 1fr;
+        }
+
+        .player-card:nth-child(1n){
+            background: linear-gradient(-90deg, var(--team-color) 0%, var(--background) 100%);
+            
+            &.league{
+                background: linear-gradient(-90deg, #053a6b 0%, #3b000a 100%);
+            }
+        }
+        .player-card:nth-child(2n){
+            background: linear-gradient(90deg, var(--team-color) 0%, var(--background) 100%);
+            
+            &.league{
+                background: linear-gradient(-90deg, #053a6b 0%, #3b000a 100%);
+            }
+        }
+        .player-card{
+            padding: .5em 1em;
+        }
+    }
+}
+
+.stat-rank{
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: space-around;
+    gap: 1em;
+
+    .stat-card{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: var(--card-dark);
+        padding: 1em;
+        border-radius: 10px;
+        min-width: fit-content;
+        flex: auto;
+
+        h2{
+            width: 100%;
+            text-align: center;
+            border-bottom: 2px solid var(--card);
+        }
+    }
+}
+
+.match-map{
+    .match-map-head {
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+        width: 100%;
+        padding: 3em;
+
+        span{
+            display: flex;
+            justify-content: center;
+            gap: 1em;
+            flex: 1;
+        }
+
+        @media (max-width: 1270px) {
+            flex-direction: column;
+            row-gap: 1em;
+            padding-left: 1em;
+            padding-right: 1em;
+        }
+    }
+    .match-map-stats {
+        display: flex;
+        width: 100%;
+        padding-left: 4em;
+        padding-right: 4em;
+        column-gap: 4em;
+
+        .match-map-stats-team{
+            width: 100%;
+        }
+
+        .short{
+            display: none;
+        }
+        .full{
+            display: table-cell;
+        }
+        
+        @media (max-width: 1270px) {
+            flex-direction: column;
+            row-gap: 1em;
+            padding-left: 1em;
+            padding-right: 1em;
+            padding: 0.5em;
+
+            .short{
+                display: table-cell;
+            }
+            .full{
+                display: none;
+            }
+        }
+    }
+}
+
+.match-map-stats-head {
+    display: flex;
+    justify-content: space-between;
+    color: #ffffff;
+    padding: 0.2em;
+    font-size: 15px;
+}
+
+.match-map-stats-table{
+    width: 100%;
+    background-color: var(--table_primary);
+    border-collapse: collapse;
+    border-width: 1px;
+    border-color: #000;
+    border-style: outset;
+    color: var(--table_text);
+    border-top: 0px;
+
+    thead{
+        background-color: var(--dark);
+        color: var(--dark_text);
+    }
+    tr{
+        position: relative;
     }
 
-    @media (max-width: 840px){
-        position: relative;
+    td, th {
+        border-width: 0px;
+        border-color: #000;
+        border-style: outset;
+        padding: 8px;
+        border-bottom: #000 solid 1px;
+        text-align: center;
+    }
+
+    td:nth-child(1) {
+        width: -webkit-fill-available;
+    }
+
+    .table-button{
+        color: var(--text-color);
+        text-decoration: none;
+    }
+
+    &.player{
+        background-color: var(--card-dark);
+    }
+
+    @media (max-width: 1270px) {
+        font-size: 2.5vmin;
+    }
+}
+
+.player-round-stats{
+    background-color: var(--card);
+    padding: 2em;
+    margin-top: -2em;
+    width: 100%;
+    border-radius: 0 0 15px 15px;
+    z-index: 1;
+    gap: 1em;
+
+    @media (max-width: 1270px) {
+        padding: 1em;
+        font-size: 2.5vmin;
+    }
+}
+
+.player-head{
+    padding: 1em;
+    display: flex;
+    align-items: center;
+
+    .player-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex-basis: 30%;
+        max-width: 20em;
+        width: 100%;
+        box-sizing: border-box;
+        
+        .player-name {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 18px;
+            border-radius: 0px;
+            width: 200px;
+            height: 40px;
+            font-weight: bold;
+            transform: skew(-20deg);
+            background-color: #000000;
+        }
     }
 }
 
@@ -706,298 +913,6 @@ section {
             .full {
                 width: 100%;
             }
-        }
-    }
-}
-
-.match-simple-item-condensed{
-    border-radius: 15px;
-    background-color: gray;
-    display: grid;
-    width: 100%;
-    justify-content: space-evenly;
-    align-items: center;
-    padding: 0.5em;
-    grid-template-columns: repeat(3, 1fr) repeat(2, 0.4fr);
-    text-align: center;
-}
-
-.flex-list{
-    margin: auto auto;
-    width: 90%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1em;
-}
-
-.flex-row{
-    width: 90%;
-    display: flex;
-    align-items: center;
-
-    flex-wrap: wrap;
-    gap: 1em;
-}
-
-.flex-list.left-stagger{
-        align-items: flex-start
-}
-
-.popup-menu{
-    position: absolute;
-    background-color: var(--card);
-    color: var(--text-color);
-    padding: 15px;
-    border-radius: 0 0 15px 15px;
-    top:40px;
-    flex-direction: column;
-    select{
-        width: 100%;
-        padding: 0.5em 1em;
-    }
-}
-
-.player-round-stats{
-    background-color: var(--card);
-    padding: 2em;
-    margin-top: -2em;
-    width: 100%;
-    border-radius: 0 0 15px 15px;
-    z-index: 1;
-    gap: 1em;
-
-    @media (max-width: 1270px) {
-        padding: 1em;
-        font-size: 2.5vmin;
-    }
-}
-
-.player-head{
-    padding: 1em;
-    display: flex;
-    align-items: center;
-
-    .player-card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        flex-basis: 30%;
-        max-width: 20em;
-        width: 100%;
-        box-sizing: border-box;
-        
-        .player-name {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            line-height: 1;
-            text-decoration: none;
-            color: #ffffff;
-            font-size: 18px;
-            border-radius: 0px;
-            width: 200px;
-            height: 40px;
-            font-weight: bold;
-            transform: skew(-20deg);
-            background-color: #000000;
-        }
-    }
-}
-
-.match-map{
-    .match-map-head {
-        display: flex;
-        justify-content: space-evenly;
-        align-items: center;
-        width: 100%;
-        padding: 3em;
-
-        span{
-            display: flex;
-            justify-content: center;
-            gap: 1em;
-            flex: 1;
-        }
-
-        @media (max-width: 1270px) {
-            flex-direction: column;
-            row-gap: 1em;
-            padding-left: 1em;
-            padding-right: 1em;
-        }
-    }
-    .match-map-stats {
-        display: flex;
-        width: 100%;
-        padding-left: 4em;
-        padding-right: 4em;
-        column-gap: 4em;
-
-        .match-map-stats-team{
-            width: 100%;
-        }
-
-        .short{
-            display: none;
-        }
-        .full{
-            display: table-cell;
-        }
-        
-        @media (max-width: 1270px) {
-            flex-direction: column;
-            row-gap: 1em;
-            padding-left: 1em;
-            padding-right: 1em;
-            padding: 0.5em;
-
-            .short{
-                display: table-cell;
-            }
-            .full{
-                display: none;
-            }
-        }
-    }
-}
-
-.match-map-stats {
-    display: flex;
-    width: 100%;
-    padding-left: 4em;
-    padding-right: 4em;
-    column-gap: 4em;
-}
-
-.match-map-stats-head {
-    display: flex;
-    justify-content: space-between;
-    color: #ffffff;
-    padding: 0.2em;
-    font-size: 15px;
-}
-.center-title{
-    text-align: center;
-}
-.match-map-stats-table{
-    width: 100%;
-    background-color: var(--table_primary);
-    border-collapse: collapse;
-    border-width: 1px;
-    border-color: #000;
-    border-style: outset;
-    color: var(--table_text);
-    border-top: 0px;
-
-    thead{
-        background-color: var(--dark);
-        color: var(--dark_text);
-    }
-    tr{
-        position: relative;
-    }
-
-    td, th {
-    border-width: 0px;
-    border-color: #000;
-    border-style: outset;
-    padding: 8px;
-    border-bottom: #000 solid 1px;
-    text-align: center;
-    }
-
-    td:nth-child(1) {
-        width: -webkit-fill-available;
-    }
-
-    .table-button{
-        color: var(--text-color);
-        text-decoration: none;
-    }
-
-    &.player{
-        background-color: var(--card-dark);
-    }
-
-    @media (max-width: 1270px) {
-    font-size: 2.5vmin;
-    }
-}
-
-.player-rank{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1em;
-    justify-content: center;
-
-    &.left{
-        justify-content: left;
-    }
-
-    .player-card{
-        padding: 1em 2em;
-        border-radius: 10px;
-        color: white;
-        text-decoration: none;
-        display: flex;
-        align-items: center;
-        background: linear-gradient(315deg, var(--team-color) 0%, var(--background) 100%);
-
-        &.league{
-            background: linear-gradient(315deg, #053a6b 0%, #3b000a 100%);
-        }
-    }
-
-    @media (max-width: 840px){
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-
-        &.left{
-            grid-template-columns: 1fr;
-        }
-
-        .player-card:nth-child(1n){
-            background: linear-gradient(-90deg, var(--team-color) 0%, var(--background) 100%);
-            
-            &.league{
-                background: linear-gradient(-90deg, #053a6b 0%, #3b000a 100%);
-            }
-        }
-        .player-card:nth-child(2n){
-            background: linear-gradient(90deg, var(--team-color) 0%, var(--background) 100%);
-            
-            &.league{
-                background: linear-gradient(-90deg, #053a6b 0%, #3b000a 100%);
-            }
-        }
-        .player-card{
-            padding: .5em 1em;
-        }
-    }
-}
-
-.stat-rank{
-    display: flex;
-    flex-wrap: wrap;
-    width: 100%;
-    justify-content: space-around;
-    gap: 1em;
-
-    .stat-card{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        background-color: var(--card-dark);
-        padding: 1em;
-        border-radius: 10px;
-        min-width: fit-content;
-        flex: auto;
-
-        h2{
-            width: 100%;
-            text-align: center;
-            border-bottom: 2px solid var(--card);
         }
     }
 }
