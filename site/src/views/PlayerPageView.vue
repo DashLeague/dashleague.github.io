@@ -22,7 +22,7 @@
         <h3>{{ playerData.aggregated_stats.matches }}</h3>
       </div>
       <div class="stat-card">
-        <h2>Wins</h2>
+        <h2>Map Wins</h2>
         <h3>{{ playerData.aggregated_stats.wins }}</h3>
       </div>
     </div>
@@ -44,7 +44,7 @@
           <h3>{{ playerData.aggregated_stats.matches }}</h3>
         </div>
         <div class="stat-card">
-          <h2>Wins</h2>
+          <h2>Map Wins</h2>
           <h3>{{ playerData.aggregated_stats.wins }}</h3>
         </div>
     </div>
@@ -156,7 +156,7 @@
           <h3>{{ current_season_data.aggregated_stats.matches }}</h3>
         </div>
         <div class="stat-card">
-          <h2>Wins</h2>
+          <h2>Map Wins</h2>
           <h3>{{ current_season_data.aggregated_stats.wins }}</h3>
         </div>
     </div>
