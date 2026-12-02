@@ -6,9 +6,7 @@
         :to="`/player/${stats.player_id}`">{{ stats.player_name }}</router-link>
       </td>
       <td>{{ stats.kills }}</td>
-      <!-- <td>{{ stats.kills_per_minute}}</td> -->
       <td>{{ stats.deaths }}</td>
-      <!-- <td>{{ stats.deaths_per_minute}}</td> -->
       <td>{{ stats.kd }}</td>
       <!-- <td>{{ stats.playtime}}</td> -->
       <!-- <td>{{ stats.shots}}</td> -->
@@ -17,7 +15,6 @@
       <!-- <td>{{ stats.damage}}</td> -->
       <td>{{ stats.headshots }}</td>
       <td>{{ stats.score }}</td>
-      <!-- <td>{{ stats.score_per_minute}}</td> -->
       <td v-if="gamemode === Gamemode.Payload">
         {{ stats.payload_push_time }}
       </td>

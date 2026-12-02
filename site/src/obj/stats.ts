@@ -1,21 +1,11 @@
 import { Gamemode } from "./common"
 import type { CondensedTeam } from "./team"
 
-
-export type SeasonData = {
-    season_id: number
-    // stats: OverallStats
-    // matches: Array<MatchStatsBasic>
-    rounds: Array<RoundStats>
-}
-
 export type RoundStats = {
     player_id: string
     player_name: string
     kills: number
-    kills_per_minute: number
     deaths: number
-    deaths_per_minute: number
     kd: number
     playtime: number
     shots: number
@@ -24,7 +14,6 @@ export type RoundStats = {
     damage: number
     headshots: number
     score: number
-    score_per_minute: number
     payload_push_time: number
     domination_captures: number
     domination_counters: number
@@ -39,7 +28,7 @@ export type RoundScore = {
 }
 
 export type AggregatedStats = {
-    seasons: number
+    seasons?: number
     teams: number
     matches: number
     maps: {
@@ -49,9 +38,7 @@ export type AggregatedStats = {
     }
     wins: number
     kills: number
-    kills_per_minute: number
     deaths: number
-    deaths_per_minute: number
     kd: number
     playtime: number
     shots: number
@@ -60,7 +47,6 @@ export type AggregatedStats = {
     damage: number
     headshots: number
     score: number
-    score_per_minute: number
     payload_push_time: number
     domination_captures: number
     domination_counters: number

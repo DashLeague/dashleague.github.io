@@ -4,28 +4,130 @@
   v-if="playerData">
     <div class="player-card">
       <img :src='`/assets/robots/${playerData.player.player_robot}`' alt="" height="275px">
-      <h3 class="player-name">(ded)Dave </h3>
+      <h3 class="player-name">{{ playerData.player.player_name }}</h3>
     </div>
-    <div class="stat-rank">
+    <div 
+    v-if="playerData.aggregated_stats"
+    class="stat-rank">
       <div class="stat-card">
         <h2>Seasons</h2>
-        <h3>{{ playerData.seasons.length }}</h3>
+        <h3>{{ playerData.aggregated_stats.seasons }}</h3>
       </div>
       <div class="stat-card">
         <h2>Teams</h2>
-        <h3>3</h3>
+        <h3>{{ playerData.aggregated_stats.teams }}</h3>
       </div>
       <div class="stat-card">
         <h2>Matches</h2>
-        <h3>3</h3>
+        <h3>{{ playerData.aggregated_stats.matches }}</h3>
       </div>
       <div class="stat-card">
         <h2>Wins</h2>
-        <h3>3</h3>
+        <h3>{{ playerData.aggregated_stats.wins }}</h3>
       </div>
     </div>
   </div>
-
+  <div class="flex-list" v-if="playerData?.aggregated_stats">
+    <h1 class="center-title">All Time Stats</h1>
+    <h2 class="center-title">League</h2>
+    <div class="stat-rank">
+        <div class="stat-card">
+          <h2>Seasons</h2>
+          <h3>{{ playerData.aggregated_stats.seasons }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Teams</h2>
+          <h3>{{ playerData.aggregated_stats.teams }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Matches</h2>
+          <h3>{{ playerData.aggregated_stats.matches }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Wins</h2>
+          <h3>{{ playerData.aggregated_stats.wins }}</h3>
+        </div>
+    </div>
+    <h2 class="center-title">Scoreboard</h2>
+    <div class="stat-rank">
+        <div class="stat-card">
+          <h2>Kills</h2>
+          <h3>{{ playerData.aggregated_stats.kills }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Deaths</h2>
+          <h3>{{ playerData.aggregated_stats.deaths }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>KD</h2>
+          <h3>{{ playerData.aggregated_stats.kd }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Damage</h2>
+          <h3>{{ playerData.aggregated_stats.damage }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Play Time</h2>
+          <h3>{{ SecondsToStamp(playerData.aggregated_stats.playtime) }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Shots</h2>
+          <h3>{{ playerData.aggregated_stats.shots }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Shots Hit</h2>
+          <h3>{{ playerData.aggregated_stats.shots_hit }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Accuracy</h2>
+          <h3>{{ (playerData.aggregated_stats.accuracy*100).toFixed(2) }}%</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Headshots</h2>
+          <h3>{{ playerData.aggregated_stats.headshots }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Score</h2>
+          <h3>{{ playerData.aggregated_stats.score }}</h3>
+        </div>
+    </div>
+    <h2 class="center-title">Objective</h2>
+    <div class="stat-rank">
+        <div class="stat-card">
+          <h2>Time On Cart</h2>
+          <h3>{{ SecondsToStamp(playerData.aggregated_stats.payload_push_time) }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Domination Captures</h2>
+          <h3>{{ playerData.aggregated_stats.domination_captures }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Domination Counters</h2>
+          <h3>{{ playerData.aggregated_stats.domination_counters }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Control Point Captures</h2>
+          <h3>{{ playerData.aggregated_stats.control_point_captures }}</h3>
+        </div>
+    </div>
+    <h2 class="center-title">Maps</h2>
+    <div class="stat-rank">
+      <div class="stat-card">
+        <h2>Payload Maps</h2>
+        <h3>{{ playerData.aggregated_stats.maps.payload }}</h3>
+      </div>
+      <div class="stat-card">
+        <h2>Domination Maps</h2>
+        <h3>{{ playerData.aggregated_stats.maps.domination }}</h3>
+      </div>
+      <div class="stat-card">
+        <h2>Control Point Maps</h2>
+        <h3>{{ playerData.aggregated_stats.maps.control_point }}</h3>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Season Specific stuff -->
   <div class="season-buttons">
       <router-link v-if="seasons" v-for="season in seasons" :to="`/player/${playerID}/season_${season.season_id}`"
           :class="{ selected: Number(season.season_id) === Number(current_season) }">
@@ -41,6 +143,101 @@
         :teams="current_season_data.teams"
         :season="seasonID"/>
     </div>
+    <div class="flex-list" v-if="current_season_data?.aggregated_stats">
+    <h1 class="center-title">Season Stats</h1>
+    <h2 class="center-title">League</h2>
+    <div class="stat-rank">
+        <div class="stat-card">
+          <h2>Teams</h2>
+          <h3>{{ current_season_data.aggregated_stats.teams }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Matches</h2>
+          <h3>{{ current_season_data.aggregated_stats.matches }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Wins</h2>
+          <h3>{{ current_season_data.aggregated_stats.wins }}</h3>
+        </div>
+    </div>
+    <h2 class="center-title">Scoreboard</h2>
+    <div class="stat-rank">
+        <div class="stat-card">
+          <h2>Kills</h2>
+          <h3>{{ current_season_data.aggregated_stats.kills }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Deaths</h2>
+          <h3>{{ current_season_data.aggregated_stats.deaths }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>KD</h2>
+          <h3>{{ current_season_data.aggregated_stats.kd }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Damage</h2>
+          <h3>{{ current_season_data.aggregated_stats.damage }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Play Time</h2>
+          <h3>{{ SecondsToStamp(current_season_data.aggregated_stats.playtime) }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Shots</h2>
+          <h3>{{ current_season_data.aggregated_stats.shots }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Shots Hit</h2>
+          <h3>{{ current_season_data.aggregated_stats.shots_hit }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Accuracy</h2>
+          <h3>{{ (current_season_data.aggregated_stats.accuracy*100).toFixed(2) }}%</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Headshots</h2>
+          <h3>{{ current_season_data.aggregated_stats.headshots }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Score</h2>
+          <h3>{{ current_season_data.aggregated_stats.score }}</h3>
+        </div>
+    </div>
+    <h2 class="center-title">Objective</h2>
+    <div class="stat-rank">
+        <div class="stat-card">
+          <h2>Time On Cart</h2>
+          <h3>{{ SecondsToStamp(current_season_data.aggregated_stats.payload_push_time) }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Domination Captures</h2>
+          <h3>{{ current_season_data.aggregated_stats.domination_captures }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Domination Counters</h2>
+          <h3>{{ current_season_data.aggregated_stats.domination_counters }}</h3>
+        </div>
+        <div class="stat-card">
+          <h2>Control Point Captures</h2>
+          <h3>{{ current_season_data.aggregated_stats.control_point_captures }}</h3>
+        </div>
+    </div>
+    <h2 class="center-title">Maps</h2>
+    <div class="stat-rank">
+      <div class="stat-card">
+        <h2>Payload Maps</h2>
+        <h3>{{ current_season_data.aggregated_stats.maps.payload }}</h3>
+      </div>
+      <div class="stat-card">
+        <h2>Domination Maps</h2>
+        <h3>{{ current_season_data.aggregated_stats.maps.domination }}</h3>
+      </div>
+      <div class="stat-card">
+        <h2>Control Point Maps</h2>
+        <h3>{{ current_season_data.aggregated_stats.maps.control_point }}</h3>
+      </div>
+    </div>
+  </div>
     <h1>Matches</h1>
     <template v-for="cycle in cycles">
         <h1>Cycle {{ cycle.cycle_id }} <span v-if="cycle.playoff">[Playoffs]</span></h1>
