@@ -189,7 +189,7 @@ footer{
     color: white;
     background-image: url(/assets/up.svg);
     background-position: center;
-
+    z-index: 999;
     &:hover{
         background-color: #2b92f1;
     }
@@ -750,6 +750,36 @@ section {
             font-weight: bold;
             transform: skew(-20deg);
             background-color: #000000;
+        }
+    }
+}
+
+.team-head{
+    padding: 1em;
+    display: flex;
+    align-items: center;
+
+    .team-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex-basis: 30%;
+        max-width: 20em;
+        width: 100%;
+        box-sizing: border-box;
+        
+        .team-name {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 18px;
+            border-radius: 0px;
+            width: 200px;
+            height: 40px;
+            font-weight: bold;
         }
     }
 }

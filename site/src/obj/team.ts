@@ -1,5 +1,6 @@
 import type { MatchOverview } from "./match"
 import type { PlayerBasic } from "./player"
+import type { TeamAggregatedStats } from "./stats"
 
 export type CondensedTeam = {
     team_id: string
@@ -34,10 +35,12 @@ export type TeamMatchOverview = {
 export type TeamPageData = {
     team: CondensedTeam
     seasons: TeamSeason[]
+    aggregated_stats?: TeamAggregatedStats
 }
 
 export type TeamSeason = {
     season_id: number
     players: PlayerBasic[]
     matches: MatchOverview[]
+    aggregated_stats?: TeamAggregatedStats
 }
