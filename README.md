@@ -14,7 +14,7 @@ You can get the sql file at [/extras/database.sql](./extras/database.sql)
 
 ## For programmers and those intrigued
 > [!warning]
-> Documenttation is not up to date currently
+> Documenttation is not up to date currently and is being brought up to date
 
 All code in this repo is documented and structures can be found in [docs/dev/](docs/dev)
 
