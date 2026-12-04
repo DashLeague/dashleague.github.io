@@ -16,7 +16,7 @@ You can get the sql file at [/extras/database.sql](./extras/database.sql)
 > [!warning]
 > Documentation is not up to date currently and is being brought up to date
 
-All code in this repo is documented and structures can be found in [docs/dev/](docs/dev)
+All code in this repo is documented and structures can be found in [docs/](docs/)
 
 Feel free to fork this repo and use/modify it under the [BSD-3-Clause licence](LICENSE)
 
