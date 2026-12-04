@@ -3,7 +3,7 @@
 # Dash League Archive Site Docs
 
 > [!warning]
-> Documenttation is not up to date currently
+> Documentation is not up to date currently
 
 ## Data Objects
 - [Cycle](/docs/objects/cycle.md)
